@@ -3,7 +3,6 @@ export type Categorie =
     |"chaussures"
     |"accessoires"
     |"maison";
-
 export type Produit = {
     readonly id: number;
     nom: string;
