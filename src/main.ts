@@ -1,6 +1,7 @@
-import { formatPrix } from "./outils";
 import "./style.css";
-import type {Produit} from "./types";
+import { formatPrix } from "./outils";
+import {ajouterAuPanier, retirerDuPanier,nombreArticle, totalPanier} from "./panier";
+import type {Produit, LignePanier} from "./types";
 import { catalogue } from "./catalogue";
 function trouver<T extends HTMLElement>(selecteur: string): T {
     const element = document.querySelector<T>(selecteur);
@@ -46,5 +47,13 @@ zoneCatalogue.replaceChildren(...catalogue.map(creerCarte));
 
 afficherCatalogue();
 
+let essai: LignePanier[] = [];
+essai = ajouterAuPanier(essai, catalogue[0]);
+essai = ajouterAuPanier(essai, catalogue[0]);
+essai = ajouterAuPanier(essai, catalogue[2]);
+console.log(nombreArticle(essai), formatPrix(totalPanier(essai))); 
+console.log(retirerDuPanier(essai, 1).length);     
+
 
 console.log("La boutique démarre");
+
